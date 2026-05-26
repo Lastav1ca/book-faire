@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SajamKnjiga.Api.Domain;
 using SajamKnjiga.Api.Data;
+using SajamKnjiga.Api.Services;
 
 namespace SajamKnjiga.Api.Controllers;
 
@@ -8,20 +9,19 @@ namespace SajamKnjiga.Api.Controllers;
 [Route("api/[controller]")]
 public class BooksController : ControllerBase
 {
-	private readonly AppDbContext _db;
+	private readonly IBookService _bookService;
 
-	public BooksController(AppDbContext db){
-		_db = db;
+	public BooksController(IBookService bookService){
+		_bookService = bookService;
 	}
 
 	[HttpGet]
-	public ActionResult<List<Book>> GetAll() => Ok(_db.Books.ToList());
+	public ActionResult<List<Book>> GetAll() => Ok(_bookService.GetAll());
 
 	[HttpPost]
 	public ActionResult<Book> Add(Book newBook)
 	{
-		_db.Books.Add(newBook);
-		_db.SaveChanges();
+		_bookService.Add(newBook);
 		return CreatedAtAction(nameof(GetAll), new { id = newBook.Id }, newBook);
 	}
 }
