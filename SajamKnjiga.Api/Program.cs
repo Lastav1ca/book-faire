@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SajamKnjiga.Api.Data;
+using SajamKnjiga.Api.Repositories;
+using SajamKnjiga.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlite("Data Source=sajam.db"));
+builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<IBookService, BookService>();
 
 var app = builder.Build();
 
