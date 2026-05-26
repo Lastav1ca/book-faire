@@ -13,7 +13,18 @@ builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlite("Data Source=sa
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IBookService, BookService>();
 
+builder.Services.AddCors(options => 
+{
+    options.AddPolicy("AllowReactApp",
+        policy => policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
+
 var app = builder.Build();
+
+app.UseCors("AllowReactApp");
 
 app.MapControllers();
 
